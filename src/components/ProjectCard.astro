@@ -1,0 +1,85 @@
+---
+interface Props {
+  id?: string;
+  type: string;
+  title: string;
+  description: string;
+  technologies: string[];
+}
+
+const { id, type, title, description, technologies } = Astro.props;
+---
+
+<article class="project-card" data-od-id={id}>
+  <div>
+    <span class="project-type">{type}</span>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+  <ul class="tech-list" aria-label={`Tecnologías usadas en ${title}`}>
+    {technologies.map((tech) => (
+      <li>{tech}</li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .project-card {
+    min-height: 385px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border: 1px solid rgba(39, 39, 39, 0.16);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(140, 160, 215, 0.78), rgba(140, 160, 215, 0.52));
+    color: var(--fg);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(39, 39, 39, 0.14);
+  }
+
+  .project-type {
+    align-self: flex-start;
+    padding: 6px 9px;
+    border: 1px solid rgba(39, 39, 39, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.58);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project-card p {
+    margin: 18px 0 0;
+    color: rgba(39, 39, 39, 0.76);
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tech-list li {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: rgba(39, 39, 39, 0.82);
+    color: var(--white);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 760px) {
+    .project-card {
+      min-height: 0;
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+const projects = [
+  {
+    id: "project-card-sistemadec",
+    type: "ERP personalizado",
+    title: "Sistemadec",
+    description: "Sistema ERP desarrollado para una empresa eléctrica, orientado a centralizar información, operaciones internas y flujos de gestión.",
+    technologies: ["Django", "Docker", "AWS", "PostgreSQL", "Nginx", "Cloudflare", "Angular"]
+  },
+  {
+    id: "project-card-alenza",
+    type: "E-commerce",
+    title: "Alenza",
+    description: "Tienda online en alenza.cl con pagos, analítica y medición comercial para operar una experiencia de compra completa.",
+    technologies: ["Shopify", "MercadoPago", "Flow", "Google Analytics", "Microsoft Clarity", "Meta Pixel"]
+  },
+  {
+    id: "project-card-systemcorp",
+    type: "ERP personalizado",
+    title: "SystemCorp",
+    description: "ERP para un taller mecánico, construido sobre una base técnica robusta para ordenar gestión, datos y continuidad operacional.",
+    technologies: ["Django", "Docker", "AWS", "PostgreSQL", "Nginx", "Cloudflare", "Angular"]
+  }
+];
+---
+
+<section class="section" id="proyectos" data-od-id="projects-section">
+  <div class="site-shell">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Proyectos destacados</p>
+        <h2>Productos construidos para operaciones concretas.</h2>
+      </div>
+      <p>Una seleccion de sistemas e implementaciones donde el objetivo fue ordenar procesos, conectar herramientas y dejar bases tecnicas confiables.</p>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 980px) {
+    .projects-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

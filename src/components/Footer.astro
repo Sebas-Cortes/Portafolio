@@ -1,0 +1,39 @@
+---
+---
+
+<footer class="site-footer" data-od-id="footer">
+  <div class="site-shell footer-inner">
+    <strong>Sebastián Cortés</strong>
+    <span>Ingeniero informático · Chile</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 26px 0 36px;
+    border-top: 1px solid rgba(39, 39, 39, 0.10);
+    background: var(--fg);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-inner span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .footer-inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

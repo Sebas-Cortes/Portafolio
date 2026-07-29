@@ -1,0 +1,111 @@
+---
+const engineeringSkills = [
+  "Lógica de programación",
+  "Arquitectura web",
+  "Bases de datos",
+  "APIs e integraciones",
+  "Cloud y despliegue"
+];
+
+const toolsSkills = [
+  "Herramientas IA",
+  "Frameworks diversos",
+  "Lenguajes de programación",
+  "Analítica digital",
+  "Trabajo en equipo"
+];
+---
+
+<section class="section section-soft" id="habilidades" data-od-id="skills-section">
+  <div class="site-shell skills-wrap">
+    <aside class="skills-note" data-od-id="skills-note">
+      <p class="eyebrow">Habilidades</p>
+      <h2>Criterio técnico aplicado al negocio.</h2>
+      <p>Combino programación, diseño de procesos y aprendizaje continuo para adaptarme a distintos stacks, equipos y objetivos.</p>
+    </aside>
+
+    <div class="badge-groups">
+      <div class="badge-group" data-od-id="skill-group-engineering">
+        <h3>Ingeniería y lógica</h3>
+        <div class="badges">
+          {engineeringSkills.map((skill) => (
+            <span class="skill-badge">{skill}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="badge-group" data-od-id="skill-group-tools">
+        <h3>Herramientas y métodos</h3>
+        <div class="badges">
+          {toolsSkills.map((skill) => (
+            <span class="skill-badge">{skill}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.42fr) minmax(0, 0.78fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .skills-note {
+    position: sticky;
+    top: 110px;
+    padding: 24px;
+    border: 1px solid rgba(39, 39, 39, 0.12);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .skills-note p {
+    margin: 12px 0 0;
+    color: rgba(39, 39, 39, 0.72);
+  }
+
+  .badge-groups {
+    display: grid;
+    gap: 18px;
+  }
+
+  .badge-group {
+    padding: 24px;
+    border: 1px solid rgba(39, 39, 39, 0.12);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .skill-badge {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid rgba(39, 39, 39, 0.13);
+    border-radius: 999px;
+    background: rgba(140, 160, 215, 0.22);
+    font-size: 15px;
+    font-weight: 520;
+  }
+
+  @media (max-width: 980px) {
+    .skills-wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .skills-note {
+      position: static;
+    }
+  }
+</style>
