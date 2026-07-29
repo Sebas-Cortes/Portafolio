@@ -26,5 +26,14 @@ const {
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <slot />
+  <script>
+    import { initAnimations } from '../scripts/animations';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAnimations);
+    } else {
+      initAnimations();
+    }
+  </script>
 </body>
 </html>

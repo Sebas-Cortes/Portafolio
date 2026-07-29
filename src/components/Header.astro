@@ -1,14 +1,24 @@
 ---
+
 ---
 
 <header class="site-header" data-od-id="header">
   <div class="site-shell header-inner">
-    <a class="brand" href="#" aria-label="Inicio de Sebastián Cortés" data-od-id="brand-name">
-      <span class="brand-mark" aria-hidden="true">SC</span>
+    <a
+      class="brand"
+      aria-label="Inicio de Sebastián Cortés"
+      data-od-id="brand-name"
+    >
       <span>Sebastián Cortés</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" data-od-id="mobile-menu-toggle">
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      data-od-id="mobile-menu-toggle"
+    >
       <span aria-hidden="true"></span>
     </button>
 
@@ -32,9 +42,19 @@
     position: sticky;
     top: 0;
     z-index: 12;
-    border-bottom: 1px solid rgba(39, 39, 39, 0.10);
+    border-bottom: 1px solid rgba(39, 39, 39, 0.1);
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(18px);
+    transition:
+      background 250ms ease,
+      box-shadow 250ms ease,
+      border-color 250ms ease;
+  }
+
+  .site-header.header-scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(39, 39, 39, 0.07);
+    border-bottom-color: rgba(39, 39, 39, 0.16);
   }
 
   .header-inner {
@@ -43,6 +63,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 28px;
+    transition: min-height 250ms ease;
+  }
+
+  .site-header.header-scrolled .header-inner {
+    min-height: 66px;
   }
 
   .brand {
@@ -50,22 +75,9 @@
     align-items: center;
     gap: 12px;
     font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 24px;
+    font-weight: 500;
     letter-spacing: -0.01em;
-  }
-
-  .brand-mark {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border: 1px solid rgba(39, 39, 39, 0.12);
-    background: var(--surface);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.06em;
   }
 
   .nav-group {
@@ -90,7 +102,10 @@
     font-size: 15px;
     font-weight: 520;
     letter-spacing: 0.02em;
-    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
   }
 
   .nav-link:hover,
@@ -123,7 +138,9 @@
     border-radius: 2px;
     background: currentColor;
     content: "";
-    transition: transform 180ms ease, opacity 180ms ease;
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
   }
 
   .menu-toggle span::before {
@@ -168,7 +185,9 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(-10px);
-      transition: opacity 180ms ease, transform 180ms ease;
+      transition:
+        opacity 180ms ease,
+        transform 180ms ease;
     }
 
     :global(body.menu-open) .nav-group {
@@ -209,7 +228,10 @@
     menuToggle.addEventListener("click", () => {
       const isOpen = body.classList.toggle("menu-open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Cerrar menú" : "Abrir menú",
+      );
     });
   }
 

@@ -1,38 +1,65 @@
 ---
+
 ---
 
 <section class="section" id="contacto" data-od-id="contact-section">
   <div class="site-shell contact-layout">
-    <div class="contact-card" data-od-id="contact-card">
+    <div id="contact-card" class="contact-card" data-od-id="contact-card">
       <p class="eyebrow">Contacto</p>
       <h2>Conversemos sobre el sistema que necesitas construir.</h2>
-      <p>Si tienes un proceso que ordenar, una idea de producto o una mejora técnica pendiente, puedo ayudarte a convertirlo en una solución concreta.</p>
+      <p>
+        Si tienes un proceso que ordenar, una idea de producto o una mejora
+        técnica pendiente, puedo ayudarte a convertirlo en una solución
+        concreta.
+      </p>
       <div class="direct-links" data-od-id="direct-contact-links">
         <a class="direct-link" href="mailto:sebastian21384@gmail.com">
           <span>sebastian21384@gmail.com</span>
           <span aria-hidden="true">Enviar</span>
         </a>
-        <a class="direct-link" href="https://wa.me/56984858684">
+        <a class="direct-link" target="_blank" href="https://wa.me/56984858684">
           <span>+56 9 8485 8684</span>
           <span aria-hidden="true">WhatsApp</span>
         </a>
       </div>
     </div>
 
-    <form class="contact-form" data-od-id="contact-form">
+    <form id="contact-form" class="contact-form" data-od-id="contact-form">
       <div class="field">
         <label for="name">Nombre</label>
-        <input id="name" name="name" type="text" autocomplete="name" required placeholder="Tu nombre" />
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          placeholder="Tu nombre"
+        />
       </div>
       <div class="field">
         <label for="email">Correo</label>
-        <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@email.com" />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="tu@email.com"
+        />
       </div>
       <div class="field">
         <label for="message">Mensaje</label>
-        <textarea id="message" name="message" required placeholder="Cuéntame qué necesitas construir o mejorar"></textarea>
+        <textarea
+          id="message"
+          name="message"
+          required
+          placeholder="Cuéntame qué necesitas construir o mejorar"></textarea>
       </div>
-      <button class="button button-primary" type="submit" data-od-id="submit-contact">Enviar mensaje</button>
+      <button
+        class="button button-primary"
+        type="submit"
+        data-od-id="submit-contact">Enviar mensaje</button
+      >
       <p class="form-message" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -81,7 +108,9 @@
     border-radius: var(--radius);
     background: var(--surface);
     font-weight: 600;
-    transition: transform 180ms ease, background 180ms ease;
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
   }
 
   .direct-link:hover,
@@ -117,7 +146,9 @@
     color: var(--fg);
     outline: none;
     padding: 12px 13px;
-    transition: border 160ms ease, box-shadow 160ms ease;
+    transition:
+      border 160ms ease,
+      box-shadow 160ms ease;
   }
 
   .field textarea {
@@ -134,7 +165,7 @@
   .form-message {
     min-height: 22px;
     margin: 0;
-    color: rgba(39, 39, 39, 0.70);
+    color: rgba(39, 39, 39, 0.7);
     font-size: 14px;
   }
 
@@ -155,7 +186,9 @@
 </style>
 
 <script>
-  const form = document.querySelector(".contact-form") as HTMLFormElement | null;
+  const form = document.querySelector(
+    ".contact-form",
+  ) as HTMLFormElement | null;
   const formMessage = document.querySelector(".form-message");
 
   if (form && formMessage) {
@@ -167,14 +200,18 @@
       const message = String(data.get("message") || "").trim();
 
       if (!name || !email || !message) {
-        formMessage.textContent = "Completa los campos para preparar el correo.";
+        formMessage.textContent =
+          "Completa los campos para preparar el correo.";
         return;
       }
 
       const subject = encodeURIComponent(`Contacto desde portafolio - ${name}`);
-      const bodyText = encodeURIComponent(`${message}\n\nCorreo de contacto: ${email}`);
+      const bodyText = encodeURIComponent(
+        `${message}\n\nCorreo de contacto: ${email}`,
+      );
       window.location.href = `mailto:sebastian21384@gmail.com?subject=${subject}&body=${bodyText}`;
-      formMessage.textContent = "Abriendo tu cliente de correo para enviar el mensaje.";
+      formMessage.textContent =
+        "Abriendo tu cliente de correo para enviar el mensaje.";
     });
   }
 </script>

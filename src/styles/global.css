@@ -235,6 +235,7 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -242,4 +243,9 @@ h3 {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Utilidades */
+.mt-1 {
+  margin-top: 1rem !important;
 }

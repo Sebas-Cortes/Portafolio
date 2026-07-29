@@ -13,13 +13,11 @@ const { id, type, title, description, technologies } = Astro.props;
 <article class="project-card" data-od-id={id}>
   <div>
     <span class="project-type">{type}</span>
-    <h3>{title}</h3>
+    <h3 class="mt-1">{title}</h3>
     <p>{description}</p>
   </div>
   <ul class="tech-list" aria-label={`Tecnologías usadas en ${title}`}>
-    {technologies.map((tech) => (
-      <li>{tech}</li>
-    ))}
+    {technologies.map((tech) => <li>{tech}</li>)}
   </ul>
 </article>
 
@@ -32,9 +30,15 @@ const { id, type, title, description, technologies } = Astro.props;
     padding: 24px;
     border: 1px solid rgba(39, 39, 39, 0.16);
     border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(140, 160, 215, 0.78), rgba(140, 160, 215, 0.52));
+    background: linear-gradient(
+      180deg,
+      rgba(140, 160, 215, 0.78),
+      rgba(140, 160, 215, 0.52)
+    );
     color: var(--fg);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
   }
 
   .project-card:hover {
@@ -80,6 +84,20 @@ const { id, type, title, description, technologies } = Astro.props;
   @media (max-width: 760px) {
     .project-card {
       min-height: 0;
+      flex: 0 0 86%;
+      scroll-snap-align: center;
+      transition:
+        transform 300ms cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 300ms ease,
+        box-shadow 300ms ease;
+      opacity: 0.82;
+      transform: scale(0.96);
+    }
+
+    .project-card.is-active-slide {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 12px 32px rgba(39, 39, 39, 0.18);
     }
   }
 </style>
