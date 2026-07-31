@@ -1,19 +1,39 @@
 ---
+
 ---
 
 <section class="hero" data-od-id="hero">
   <div class="site-shell hero-grid">
     <div>
-      <p class="eyebrow">Ingeniero informático</p>
-      <h1 id="hero-title" data-od-id="hero-title">Soluciones digitales que combinan lógica, estética y simplicidad.</h1>
-      <p id="hero-copy" class="hero-copy" data-od-id="hero-copy">Diseño y desarrollo software a medida para convertir procesos complejos en productos web claros, mantenibles y útiles para equipos reales.</p>
+      <p class="eyebrow">Ingeniero informático · Duoc UC</p>
+      <h1 id="hero-title" data-od-id="hero-title">
+        Soluciones digitales que combinan lógica, estética y simplicidad.
+      </h1>
+      <p id="hero-copy" class="hero-copy" data-od-id="hero-copy">
+        Diseño y desarrollo software a medida para convertir procesos complejos
+        en productos web claros, mantenibles y útiles para equipos reales.
+      </p>
       <div id="hero-actions" class="hero-actions" data-od-id="hero-actions">
-        <a class="button button-primary" href="#proyectos" data-od-id="cta-projects">Ver proyectos</a>
-        <button class="button button-secondary" type="button" data-cv-placeholder data-od-id="cta-cv">Descargar CV</button>
+        <a
+          class="button button-primary"
+          href="#proyectos"
+          data-od-id="cta-projects">Ver proyectos</a
+        >
+        <button
+          class="button button-secondary"
+          type="button"
+          data-cv-placeholder
+          data-od-id="cta-cv">Descargar CV</button
+        >
       </div>
     </div>
 
-    <aside id="hero-summary-card" class="hero-panel" aria-label="Resumen profesional" data-od-id="hero-summary-card">
+    <aside
+      id="hero-summary-card"
+      class="hero-panel"
+      aria-label="Resumen profesional"
+      data-od-id="hero-summary-card"
+    >
       <div class="panel-topline">
         <span class="mono-label">Perfil técnico</span>
         <span class="availability-dot" aria-hidden="true"></span>
@@ -21,15 +41,23 @@
       <div class="stack-list">
         <div class="stack-item">
           <span class="stack-key">Enfoque</span>
-          <p class="stack-value">Software a medida, automatización de procesos y acompañamiento de proyecto.</p>
+          <p class="stack-value">
+            Software a medida, automatización de procesos y acompañamiento de
+            proyecto.
+          </p>
         </div>
         <div class="stack-item">
           <span class="stack-key">Base</span>
-          <p class="stack-value">Web, mobile, escritorio, cloud e integraciones.</p>
+          <p class="stack-value">
+            Web, mobile, escritorio, cloud e integraciones.
+          </p>
         </div>
         <div class="stack-item">
           <span class="stack-key">Trabajo</span>
-          <p class="stack-value">Lógica clara, colaboración con equipos y uso práctico de herramientas IA.</p>
+          <p class="stack-value">
+            Lógica clara, colaboración con equipos y uso práctico de
+            herramientas IA.
+          </p>
         </div>
       </div>
     </aside>
@@ -78,7 +106,7 @@
     justify-content: space-between;
     gap: 16px;
     padding-bottom: 22px;
-    border-bottom: 1px solid rgba(39, 39, 39, 0.10);
+    border-bottom: 1px solid rgba(39, 39, 39, 0.1);
   }
 
   .stack-list {
@@ -142,7 +170,9 @@
 </style>
 
 <script>
-  const cvButton = document.querySelector("[data-cv-placeholder]") as HTMLButtonElement | null;
+  const cvButton = document.querySelector(
+    "[data-cv-placeholder]",
+  ) as HTMLButtonElement | null;
   if (cvButton) {
     cvButton.addEventListener("click", () => {
       cvButton.textContent = "CV pendiente de adjuntar";

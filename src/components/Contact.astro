@@ -201,17 +201,15 @@
 
       if (!name || !email || !message) {
         formMessage.textContent =
-          "Completa los campos para preparar el correo.";
+          "Completa los campos para enviar el mensaje.";
         return;
       }
 
-      const subject = encodeURIComponent(`Contacto desde portafolio - ${name}`);
-      const bodyText = encodeURIComponent(
-        `${message}\n\nCorreo de contacto: ${email}`,
-      );
-      window.location.href = `mailto:sebastian21384@gmail.com?subject=${subject}&body=${bodyText}`;
+      const text = `Hola, soy ${name}. Mi correo es ${email}.\n\nTe escribo por lo siguiente:\n${message}`;
+      const encodedText = encodeURIComponent(text);
+      window.open(`https://wa.me/56984858684?text=${encodedText}`, "_blank");
       formMessage.textContent =
-        "Abriendo tu cliente de correo para enviar el mensaje.";
+        "Abriendo WhatsApp para enviar el mensaje.";
     });
   }
 </script>

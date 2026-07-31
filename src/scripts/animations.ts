@@ -67,6 +67,7 @@ export function initAnimations() {
           y: 20,
           autoAlpha: 0,
           stagger: 0.1,
+          clearProps: 'transform',
         },
         0.38
       );
@@ -130,6 +131,7 @@ export function initAnimations() {
       stagger: 0.18,
       duration: 0.85,
       ease: 'power3.out',
+      clearProps: 'transform',
     });
 
     // Hover interactive elevation para tarjetas de proyecto
