@@ -19,11 +19,11 @@
           href="#proyectos"
           data-od-id="cta-projects">Ver proyectos</a
         >
-        <button
+        <a
           class="button button-secondary"
-          type="button"
-          data-cv-placeholder
-          data-od-id="cta-cv">Descargar CV</button
+          href="/sebastián_cortés_cv.pdf"
+          download="sebastián_cortés_cv.pdf"
+          data-od-id="cta-cv">Descargar CV</a
         >
       </div>
     </div>
@@ -168,19 +168,3 @@
     }
   }
 </style>
-
-<script>
-  const cvButton = document.querySelector(
-    "[data-cv-placeholder]",
-  ) as HTMLButtonElement | null;
-  if (cvButton) {
-    cvButton.addEventListener("click", () => {
-      cvButton.textContent = "CV pendiente de adjuntar";
-      cvButton.setAttribute("aria-label", "CV pendiente de adjuntar");
-      window.setTimeout(() => {
-        cvButton.textContent = "Descargar CV";
-        cvButton.removeAttribute("aria-label");
-      }, 2400);
-    });
-  }
-</script>
